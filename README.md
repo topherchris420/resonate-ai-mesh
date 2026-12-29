@@ -1,14 +1,24 @@
+<div align="center">
+
 # Resonate AI Mesh
 
 **Replay a simulated agent decision and see why the proposed action went through or stopped.**
 
-[**Run the instrument →**](#one-command) · [**Examine a blocked decision →**](#one-decision-under-a-microscope) · [**Replay the evidence →**](#evidence-and-replay) · [**Inspect the rules →**](#the-execution-law) · [**Read the limits →**](#limitations)
+**[Run the instrument](#one-command)** · [Blocked decision](#one-decision-under-a-microscope) · [Evidence and replay](#evidence-and-replay) · [Execution law](#the-execution-law) · [Limitations](#limitations)
+
+<a href="#one-decision-under-a-microscope"><img src="docs/images/cockpit-replay.png" alt="The research cockpit replaying the Perturbed Mesh: a proposal that a person approved and that deterministic re-validation then rejected" width="940"></a>
+
+<sub>Canonical simulated run: inspect a decision that did not become an action.</sub>
+
+</div>
+
+---
+
+## What Resonate AI Mesh does
 
 Resonate AI Mesh is an executable research instrument for multi-agent decisions. Agents observe a simulated world and propose actions. The **Pordenone kernel** decides what may happen: deterministic validation first, then optional bounded judgment, then a versioned policy, and only then a commit. Every step is recorded in a hash-chained event log, so any run can be verified, replayed exactly without network access, explained decision by decision, and branched into counterfactuals. Experiments run those runs at scale with paired statistics.
 
 Nothing here controls physical hardware. Human-state data is simulated unless a registered live source is connected, and no live source ships with the repository.
-
-![The research cockpit replaying the Perturbed Mesh: a proposal that a person approved and that deterministic re-validation then rejected](docs/images/cockpit-replay.png)
 
 The cockpit above is replaying the canonical run. Judgment routed `prop-00023-runner_02` to a person, and the simulated operator approved it. Re-validation then rejected it, because its observation had grown older than the 1500 ms limit while it waited. Human approval does not override a deterministic check either.
 
